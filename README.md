@@ -26,6 +26,8 @@ Learning-based color constancy models often degrade on unseen cameras because ch
 
 See [assets/overview.pdf](assets/overview.pdf) for the full framework diagram.
 
+> **Related Work:** This work builds upon our prior CVPR 2026 study [**VLM-CC**](https://github.com/NothingIknow/VLM-CC) (*White-Balance First, Adjust Later: Cross-Camera Color Constancy via Vision-Language Evaluation*) — check it out if you are interested in vision-language-guided cross-camera color constancy!
+
 ## 2. 🎯 Main Results & Pretrained Weights
 
 Angular error in degrees (lower is better), evaluated at $224 \times 224$ with $T = 3$ iterations:
