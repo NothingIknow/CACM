@@ -2,7 +2,7 @@
 
 Official implementation of **Beyond Achromatic Pixels: Camera-Agnostic Color Constancy via Cross-Camera Color Mapping** (AAAI 2027).
 
-**Authors:** Shuwei Li*, Kun Tan*, Xin Zhang, Xuanhao Qi, Jianxin Lin, Lei Tan†
+**Authors:** [Shuwei Li](https://github.com/NothingIknow)*, Kun Tan*, [Xin Zhang](https://devinxzhang.github.io/), Xuanhao Qi, Jianxin Lin, [Lei Tan](https://stone96123.github.io/)†
 
 **Project Page:** https://nothingiknow.github.io/CACM/
 
