@@ -1,0 +1,292 @@
+[
+  {
+    "id": "canon1d_8D5U5565",
+    "title": "Garden Steps & Hydrangeas",
+    "subtitle": "Scarce achromatic surfaces \u00b7 Unseen Canon 1D",
+    "camera": "Canon 1D",
+    "filename": "8D5U5565.png",
+    "width": 1200,
+    "height": 799,
+    "thumb": "assets/scenes/canon1d_8D5U5565/thumb.jpg",
+    "gt_illum": [
+      0.2389,
+      0.4105,
+      0.3506
+    ],
+    "gt_swatch": "#c9ffee",
+    "steps": {
+      "original": {
+        "img": "assets/scenes/canon1d_8D5U5565/original.jpg",
+        "err_deg": 12.04,
+        "illum": [
+          0.3333,
+          0.3333,
+          0.3333
+        ],
+        "swatch": "#ffffff"
+      },
+      "step1": {
+        "img": "assets/scenes/canon1d_8D5U5565/step1.jpg",
+        "err_deg": 0.77,
+        "illum": [
+          0.245,
+          0.4051,
+          0.3499
+        ],
+        "swatch": "#ccffef"
+      },
+      "step2": {
+        "img": "assets/scenes/canon1d_8D5U5565/step2.jpg",
+        "err_deg": 0.41,
+        "illum": [
+          0.2419,
+          0.4074,
+          0.3506
+        ],
+        "swatch": "#caffef"
+      },
+      "step3": {
+        "img": "assets/scenes/canon1d_8D5U5565/step3.jpg",
+        "err_deg": 0.37,
+        "illum": [
+          0.2414,
+          0.4076,
+          0.351
+        ],
+        "swatch": "#caffef"
+      }
+    }
+  },
+  {
+    "id": "canon5d_IMG_0365",
+    "title": "Wildflower Meadow",
+    "subtitle": "Chromatic foliage & blue blossoms \u00b7 Converges to 0.12\u00b0",
+    "camera": "Canon 5D",
+    "filename": "IMG_0365.png",
+    "width": 1200,
+    "height": 799,
+    "thumb": "assets/scenes/canon5d_IMG_0365/thumb.jpg",
+    "gt_illum": [
+      0.2334,
+      0.4559,
+      0.3107
+    ],
+    "gt_swatch": "#beffd7",
+    "steps": {
+      "original": {
+        "img": "assets/scenes/canon5d_IMG_0365/original.jpg",
+        "err_deg": 15.47,
+        "illum": [
+          0.3333,
+          0.3333,
+          0.3333
+        ],
+        "swatch": "#ffffff"
+      },
+      "step1": {
+        "img": "assets/scenes/canon5d_IMG_0365/step1.jpg",
+        "err_deg": 1.29,
+        "illum": [
+          0.228,
+          0.4503,
+          0.3217
+        ],
+        "swatch": "#bdffdc"
+      },
+      "step2": {
+        "img": "assets/scenes/canon5d_IMG_0365/step2.jpg",
+        "err_deg": 0.24,
+        "illum": [
+          0.2317,
+          0.4557,
+          0.3125
+        ],
+        "swatch": "#bdffd8"
+      },
+      "step3": {
+        "img": "assets/scenes/canon5d_IMG_0365/step3.jpg",
+        "err_deg": 0.12,
+        "illum": [
+          0.2324,
+          0.4568,
+          0.3108
+        ],
+        "swatch": "#bdffd7"
+      }
+    }
+  },
+  {
+    "id": "canon5d_IMG_0397",
+    "title": "Tree-Lined Brick Street",
+    "subtitle": "Featured in Fig. 2 overview \u00b7 Converges to 0.20\u00b0",
+    "camera": "Canon 5D",
+    "filename": "IMG_0397.png",
+    "width": 1200,
+    "height": 799,
+    "thumb": "assets/scenes/canon5d_IMG_0397/thumb.jpg",
+    "gt_illum": [
+      0.2188,
+      0.463,
+      0.3182
+    ],
+    "gt_swatch": "#b7ffd8",
+    "steps": {
+      "original": {
+        "img": "assets/scenes/canon5d_IMG_0397/original.jpg",
+        "err_deg": 16.74,
+        "illum": [
+          0.3333,
+          0.3333,
+          0.3333
+        ],
+        "swatch": "#ffffff"
+      },
+      "step1": {
+        "img": "assets/scenes/canon5d_IMG_0397/step1.jpg",
+        "err_deg": 0.42,
+        "illum": [
+          0.2193,
+          0.4596,
+          0.3211
+        ],
+        "swatch": "#b8ffda"
+      },
+      "step2": {
+        "img": "assets/scenes/canon5d_IMG_0397/step2.jpg",
+        "err_deg": 0.24,
+        "illum": [
+          0.2192,
+          0.461,
+          0.3198
+        ],
+        "swatch": "#b7ffd9"
+      },
+      "step3": {
+        "img": "assets/scenes/canon5d_IMG_0397/step3.jpg",
+        "err_deg": 0.2,
+        "illum": [
+          0.2193,
+          0.4613,
+          0.3194
+        ],
+        "swatch": "#b7ffd9"
+      }
+    }
+  },
+  {
+    "id": "canon5d_IMG_0523",
+    "title": "Chromatic Bins & Foliage",
+    "subtitle": "Strong green cast \u00b7 Near-exact 0.03\u00b0 final error",
+    "camera": "Canon 5D",
+    "filename": "IMG_0523.png",
+    "width": 1200,
+    "height": 799,
+    "thumb": "assets/scenes/canon5d_IMG_0523/thumb.jpg",
+    "gt_illum": [
+      0.2027,
+      0.4491,
+      0.3482
+    ],
+    "gt_swatch": "#b3ffe4",
+    "steps": {
+      "original": {
+        "img": "assets/scenes/canon5d_IMG_0523/original.jpg",
+        "err_deg": 16.88,
+        "illum": [
+          0.3333,
+          0.3333,
+          0.3333
+        ],
+        "swatch": "#ffffff"
+      },
+      "step1": {
+        "img": "assets/scenes/canon5d_IMG_0523/step1.jpg",
+        "err_deg": 1.6,
+        "illum": [
+          0.1961,
+          0.4419,
+          0.362
+        ],
+        "swatch": "#b2ffea"
+      },
+      "step2": {
+        "img": "assets/scenes/canon5d_IMG_0523/step2.jpg",
+        "err_deg": 0.07,
+        "illum": [
+          0.2027,
+          0.4486,
+          0.3488
+        ],
+        "swatch": "#b3ffe4"
+      },
+      "step3": {
+        "img": "assets/scenes/canon5d_IMG_0523/step3.jpg",
+        "err_deg": 0.03,
+        "illum": [
+          0.2025,
+          0.4493,
+          0.3482
+        ],
+        "swatch": "#b3ffe4"
+      }
+    }
+  },
+  {
+    "id": "canon5d_IMG_0489",
+    "title": "Navy Steel Gate & Timber",
+    "subtitle": "Dominant chromatic surfaces \u00b7 18.08\u00b0 \u2192 0.26\u00b0",
+    "camera": "Canon 5D",
+    "filename": "IMG_0489.png",
+    "width": 1200,
+    "height": 799,
+    "thumb": "assets/scenes/canon5d_IMG_0489/thumb.jpg",
+    "gt_illum": [
+      0.2104,
+      0.475,
+      0.3146
+    ],
+    "gt_swatch": "#b2ffd5",
+    "steps": {
+      "original": {
+        "img": "assets/scenes/canon5d_IMG_0489/original.jpg",
+        "err_deg": 18.08,
+        "illum": [
+          0.3333,
+          0.3333,
+          0.3333
+        ],
+        "swatch": "#ffffff"
+      },
+      "step1": {
+        "img": "assets/scenes/canon5d_IMG_0489/step1.jpg",
+        "err_deg": 1.67,
+        "illum": [
+          0.2139,
+          0.4608,
+          0.3253
+        ],
+        "swatch": "#b5ffdb"
+      },
+      "step2": {
+        "img": "assets/scenes/canon5d_IMG_0489/step2.jpg",
+        "err_deg": 0.3,
+        "illum": [
+          0.2118,
+          0.4723,
+          0.316
+        ],
+        "swatch": "#b3ffd6"
+      },
+      "step3": {
+        "img": "assets/scenes/canon5d_IMG_0489/step3.jpg",
+        "err_deg": 0.26,
+        "illum": [
+          0.2123,
+          0.4729,
+          0.3147
+        ],
+        "swatch": "#b3ffd5"
+      }
+    }
+  }
+]

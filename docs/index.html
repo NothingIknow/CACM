@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CACM — Beyond Achromatic Pixels: Camera-Agnostic Color Constancy</title>
+  <meta name="description" content="CACM (AAAI 2027): Camera-Agnostic Color Constancy via Cross-Camera Color Mapping. Generalizes to unseen cameras without target-camera information." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Top Minimal Sticky Bar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-dot"></span>
+        <span class="brand-name">CACM</span>
+        <span class="brand-venue">AAAI 2027</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#demo">Demo</a>
+        <a href="#insight">Insight</a>
+        <a href="#method">Method</a>
+        <a href="#benchmarks">Results</a>
+        <a href="#bibtex">BibTeX</a>
+      </nav>
+      <a class="nav-cta" href="https://github.com/NothingIknow/cacm" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        <span>Code</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="container hero-header">
+        <div class="venue-pill">
+          <span class="pill-tag">AAAI 2027</span>
+          <span class="pill-sep">·</span>
+          <span>Camera-Agnostic Color Constancy</span>
+        </div>
+        <h1 class="hero-title">
+          Beyond Achromatic Pixels:<br />
+          <span class="title-subtle">Camera-Agnostic Color Constancy via Cross-Camera Color Mapping</span>
+        </h1>
+        <div class="authors">
+          <span>Shuwei Li<sup>1*</sup></span>
+          <span>Kun Tan<sup>2*</sup></span>
+          <span>Xin Zhang<sup>3</sup></span>
+          <span>Xuanhao Qi<sup>4</sup></span>
+          <span>Jianxin Lin<sup>2</sup></span>
+          <span>Lei Tan<sup>3†</sup></span>
+        </div>
+        <div class="affiliations">
+          <span><sup>1</sup>Independent Researcher</span>
+          <span><sup>2</sup>Xiamen University</span>
+          <span><sup>3</sup>National University of Singapore</span>
+          <span><sup>4</sup>Xi'an Jiaotong University</span>
+        </div>
+        <div class="author-notes">
+          <span><sup>*</sup>Equal contribution</span>
+          <span><sup>†</sup>Corresponding author</span>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://github.com/NothingIknow/cacm" target="_blank" rel="noopener">
+            <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+            GitHub Repository
+          </a>
+          <a class="btn btn-secondary" href="#method">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            Explore Method
+          </a>
+          <a class="btn btn-secondary" href="#bibtex">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
+            BibTeX
+          </a>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE HERO DEMO -->
+      <div class="container" id="demo">
+        <div class="demo-card">
+          <div class="demo-topbar">
+            <div class="demo-scene-meta">
+              <span class="camera-badge" id="demo-camera">Canon 1D</span>
+              <div>
+                <div class="demo-scene-title" id="demo-title">Garden Steps &amp; Hydrangeas</div>
+                <div class="demo-scene-sub" id="demo-subtitle">Held-out Canon 1D · 12.04° → 0.37°</div>
+              </div>
+            </div>
+            <div class="demo-telemetry">
+              <div class="telemetry-item">
+                <span class="telemetry-label">Illuminant</span>
+                <div class="swatch-pair">
+                  <span class="swatch" id="swatch-pred" title="Estimated illuminant"></span>
+                  <span class="swatch-arrow">→</span>
+                  <span class="swatch" id="swatch-gt" title="Ground-truth illuminant"></span>
+                  <span class="swatch-caption">Pred / GT</span>
+                </div>
+              </div>
+              <div class="telemetry-divider"></div>
+              <div class="telemetry-item">
+                <span class="telemetry-label">Angular Error</span>
+                <div class="err-readout">
+                  <span class="err-orig" id="demo-err-orig">12.04°</span>
+                  <span class="err-arrow">→</span>
+                  <span class="err-curr" id="demo-err-curr">0.37°</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Split-Screen Comparison Viewport -->
+          <div class="compare-stage" id="compare-stage" tabindex="0" role="slider" aria-label="Compare raw input and CACM white-balanced output" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+            <img id="img-after" class="compare-img" src="assets/scenes/canon1d_8D5U5565/step3.jpg" alt="CACM White-Balanced Output" draggable="false" />
+            <div class="compare-before-wrap" id="compare-before-wrap">
+              <img id="img-before" class="compare-img" src="assets/scenes/canon1d_8D5U5565/original.jpg" alt="Raw Unseen-Camera Input" draggable="false" />
+            </div>
+            <div class="compare-label label-left">
+              <span>Input (Unseen Camera)</span>
+              <strong class="mono" id="badge-left-err">12.04°</strong>
+            </div>
+            <div class="compare-label label-right">
+              <span id="badge-right-step">CACM · Step 3</span>
+              <strong class="mono" id="badge-right-err">0.37°</strong>
+            </div>
+            <div class="compare-handle" id="compare-handle">
+              <div class="handle-line"></div>
+              <div class="handle-knob" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 3 12 9 6"/><polyline points="15 6 21 12 15 18"/></svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step Controller & Scene Selector -->
+          <div class="demo-controls">
+            <div class="step-controls" role="group" aria-label="Iterative inference step">
+              <button class="step-btn" data-step="original">Input <span class="mono step-err" data-step-err="original">12.04°</span></button>
+              <button class="step-btn" data-step="step1">Step 1 <span class="mono step-err" data-step-err="step1">0.77°</span></button>
+              <button class="step-btn" data-step="step2">Step 2 <span class="mono step-err" data-step-err="step2">0.41°</span></button>
+              <button class="step-btn active" data-step="step3">Step 3 <span class="mono step-err" data-step-err="step3">0.37°</span></button>
+              <button class="play-btn" id="play-steps-btn" title="Auto-play iterative refinement">
+                <svg id="play-icon" viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                <span id="play-label">Play T=0→3</span>
+              </button>
+            </div>
+            <div class="scene-strip" id="scene-strip" aria-label="Select unseen-camera scene">
+              <!-- Populated by app.js -->
+            </div>
+          </div>
+        </div>
+        <p class="demo-caption">
+          <strong>Drag the slider</strong> to compare the raw unseen-camera input against CACM's white-balanced result, or step through <code>T = 1 → 3</code> iterative refinement. All scenes are held-out cross-camera test images (Gehler-Shi leave-one-out); black boxes mask the ground-truth ColorChecker.
+        </p>
+      </div>
+    </section>
+
+    <!-- AT A GLANCE METRICS -->
+    <section class="section section-compact">
+      <div class="container">
+        <div class="tldr-box">
+          <span class="tldr-tag">TL;DR</span>
+          <p>
+            <strong>CACM</strong> makes chromatic-surface cues transferable across unseen cameras without any target-camera images or metadata. A lightweight <strong>21K-parameter MLP</strong> learns an illuminant-preserving cross-camera color mapping to augment training across <strong>804 public Adobe DNG cameras</strong>, paired with <strong>3-step iterative refinement</strong> at test time.
+          </p>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-value mono">0</div>
+            <div class="kpi-title">Target-Camera Info</div>
+            <div class="kpi-desc">No test-camera images, white points, or calibration metadata needed at inference.</div>
+          </div>
+          <div class="kpi-card kpi-highlight">
+            <div class="kpi-value mono">1.47°</div>
+            <div class="kpi-title">Gehler-Shi LOO Mean</div>
+            <div class="kpi-desc">Lowest Mean and Worst-25% (<strong>3.15°</strong>) angular error on Gehler-Shi leave-one-out.</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-value mono">3 <span class="kpi-unit">steps</span></div>
+            <div class="kpi-title">Iterative Refinement</div>
+            <div class="kpi-desc">Converges within 3 iterations (vs. ~20 iterations for VLM-CC).</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-value mono">804</div>
+            <div class="kpi-title">Public Camera Pool</div>
+            <div class="kpi-desc">Public Adobe DNG profiles; &lt; 1/3 parameters of VLM-CC-1B (4.3% of 7B).</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CORE INSIGHT SECTION -->
+    <section class="section" id="insight">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">01 · Problem Analysis</span>
+          <h2 class="section-title">Why Cross-Camera Models Struggle Beyond Achromatic Pixels</h2>
+          <p class="section-lead">
+            In log-chromaticity space, observed pixel color decomposes as <code class="eq-inline">y = θ + m(S, R<sub>c</sub>) + ε</code>.
+            Neutral surfaces satisfy <code class="eq-inline">m = 0</code> regardless of camera, whereas chromatic surfaces shift with sensor spectral sensitivity <code class="eq-inline">R<sub>c</sub></code>.
+          </p>
+        </div>
+
+        <div class="insight-grid">
+          <!-- Interactive Log-Chromaticity Shift Explorer -->
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">Sensor Sensitivity Shift Explorer</h3>
+                <p class="card-sub">Switch target camera to observe how chromatic cues drift while neutral cues stay locked.</p>
+              </div>
+              <div class="mini-pills" id="camera-sim-pills">
+                <button class="mini-pill active" data-cam="0">Source Cam</button>
+                <button class="mini-pill" data-cam="1">Nikon D810</button>
+                <button class="mini-pill" data-cam="2">Sony A7R</button>
+                <button class="mini-pill" data-cam="3">Fuji X-T4</button>
+              </div>
+            </div>
+            <div class="sim-canvas-wrap">
+              <svg id="shift-svg" viewBox="0 0 480 280" class="shift-svg" role="img" aria-label="Interactive log-chromaticity shift across cameras">
+                <!-- Grid & Axes -->
+                <defs>
+                  <marker id="arrowBlue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4ED8"/>
+                  </marker>
+                  <marker id="arrowRed" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+                  </marker>
+                </defs>
+                <rect x="44" y="18" width="416" height="222" rx="8" fill="#F9FAFB" stroke="#E5E7EB" />
+                <line x1="252" y1="18" x2="252" y2="240" stroke="#E5E7EB" stroke-dasharray="4 4" />
+                <line x1="44" y1="129" x2="460" y2="129" stroke="#E5E7EB" stroke-dasharray="4 4" />
+                <text x="252" y="262" text-anchor="middle" class="svg-axis">log(R / G)</text>
+                <text x="18" y="129" text-anchor="middle" transform="rotate(-90 18 129)" class="svg-axis">log(B / G)</text>
+                <g id="shift-dynamic-layer"></g>
+              </svg>
+            </div>
+            <div class="sim-legend">
+              <div class="legend-item">
+                <span class="dot dot-gray"></span>
+                <span><strong>Achromatic pixels</strong> (<code class="eq-inline">m = 0</code>): invariant across cameras</span>
+              </div>
+              <div class="legend-item">
+                <span class="dot dot-red"></span>
+                <span><strong>Chromatic pixels</strong> (<code class="eq-inline">Δm ≠ 0</code>): shift with <code class="eq-inline">R<sub>c</sub></code></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Achromatic Tertile Bar Chart (Fig. 1 neutral_v5) -->
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">Higher Error on Scenes with Few Achromatic Surfaces</h3>
+                <p class="card-sub">Gehler-Shi test scenes stratified into equal-sized tertiles by achromatic pixel fraction (Fig. 1).</p>
+              </div>
+            </div>
+            <div class="chart-wrap">
+              <svg id="neutral-chart-svg" viewBox="0 0 480 280" class="chart-svg" role="img" aria-label="Mean angular error across achromatic-surface tertiles"></svg>
+              <div class="chart-tooltip" id="neutral-tooltip" hidden></div>
+            </div>
+            <div class="insight-callout">
+              <strong>Observation:</strong> Without cross-camera color mapping, mean error rises from <code>1.12°</code> (High) to <code>2.25°</code> (Low). Cross-camera color mapping yields larger reductions as achromatic cues become scarcer (<strong>−0.20° / −9.1%</strong> in the Low group).
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- METHOD WALKTHROUGH SECTION -->
+    <section class="section section-tinted" id="method">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">02 · Methodology</span>
+          <h2 class="section-title">Method Overview</h2>
+          <p class="section-lead">
+            Learn an illuminant-preserving color mapping from paired ColorChecker patches, apply online camera augmentation across 804 public cameras during training, and refine predictions over 3 iterations at inference.
+          </p>
+        </div>
+
+        <!-- 3-Stage Interactive Stepper -->
+        <div class="method-shell">
+          <div class="stage-tabs" role="tablist" aria-label="CACM framework stages">
+            <button class="stage-tab active" data-stage="1" role="tab" aria-selected="true">
+              <span class="stage-num mono">01</span>
+              <div>
+                <div class="stage-tab-title">Cross-Camera Color Mapping</div>
+                <div class="stage-tab-sub">21K MLP · Exact neutral-axis lock</div>
+              </div>
+            </button>
+            <button class="stage-tab" data-stage="2" role="tab" aria-selected="false">
+              <span class="stage-num mono">02</span>
+              <div>
+                <div class="stage-tab-title">804-Camera Augmentation</div>
+                <div class="stage-tab-sub">Adobe DNG pool · Stochastic virtual sensors</div>
+              </div>
+            </button>
+            <button class="stage-tab" data-stage="3" role="tab" aria-selected="false">
+              <span class="stage-num mono">03</span>
+              <div>
+                <div class="stage-tab-title">3-Step Iterative Inference</div>
+                <div class="stage-tab-sub">No target-camera info · 3 iterations</div>
+              </div>
+            </button>
+          </div>
+
+          <div class="stage-body">
+            <!-- Stage 1 -->
+            <div class="stage-panel active" data-stage-panel="1">
+              <div class="stage-diagram" id="diagram-stage-1"></div>
+              <div class="stage-info">
+                <div class="stage-badge">Stage 1 · Train Once &amp; Freeze</div>
+                <h3>Illuminant-Preserving Root-Polynomial Mapping</h3>
+                <p>
+                  A 2-layer MLP (<strong>~21K parameters</strong>) takes source/target camera DNG matrices (<code>CM¹, CM², FM¹, FM²</code>) and illuminants <code>(ℓ<sub>a</sub>, ℓ<sub>b</sub>)</code>, predicting a <code>6×3</code> root-polynomial mapping <code>M</code> over paired ColorChecker patches from NUS-8.
+                </p>
+                <div class="eq-box">
+                  <div class="eq-main">M = M<sub>0</sub> + P W, &nbsp;&nbsp; P = I<sub>6</sub> − φ<sub>1</sub>φ<sub>1</sub><sup>⊤</sup> / ‖φ<sub>1</sub>‖²</div>
+                  <div class="eq-note">Locks 3 DoF so <code>M<sup>⊤</sup>φ(kℓ<sub>a</sub>) = kℓ<sub>b</sub></code> holds <em>by construction</em> for all brightness levels <code>k &gt; 0</code>, freeing 15 DoF in <code>W</code> for chromatic accuracy.</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Stage 2 -->
+            <div class="stage-panel" data-stage-panel="2">
+              <div class="stage-diagram" id="diagram-stage-2"></div>
+              <div class="stage-info">
+                <div class="stage-badge">Stage 2 · Online Camera Augmentation</div>
+                <h3>Online Camera Augmentation</h3>
+                <p>
+                  With the mapping MLP frozen, each training image is mapped online to a camera sampled from <strong>804 public Adobe DNG profiles</strong> (excluding all evaluation cameras) and relighted with a target illuminant sampled on a cone (cast angle ∈ [0°, 18°]).
+                </p>
+                <div class="eq-box">
+                  <div class="eq-main">W̃ = W + ε<sub>W</sub>, &nbsp;&nbsp; ε<sub>W</sub> ~ N(0, (α ‖W‖)²) &nbsp; (α = 0.01)</div>
+                  <div class="eq-note">Perturbations pass through the same projection <code>P</code>, extending the 804 real cameras into a continuous distribution of illuminant-preserving camera responses for training DINOv3 ViT-L.</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Stage 3 -->
+            <div class="stage-panel" data-stage-panel="3">
+              <div class="stage-diagram" id="diagram-stage-3"></div>
+              <div class="stage-info">
+                <div class="stage-badge">Stage 3 · Test-Time Refinement</div>
+                <h3>Iterative Inference (T = 3)</h3>
+                <p>
+                  At test time, the same trained estimator is applied for a fixed <strong>T = 3 iterations</strong> from a neutral initial estimate—requiring no unrolled training and <strong>no target-camera information</strong>. Each pass predicts the remaining residual color cast on an increasingly white-balanced image.
+                </p>
+                <div class="eq-box">
+                  <div class="eq-main">ℓ̂<sup>(t)</sup> = N(ℓ̂<sup>(t−1)</sup> ⊙ f(I<sup>(t−1)</sup>)), &nbsp;&nbsp; I<sup>(t)</sup> = I<sup>(0)</sup> ⊘ ℓ̂<sup>(t)</sup></div>
+                  <div class="eq-note">Mean angular error decreases from <code>2.14°</code> (T=1) to <code>1.50°</code> (T=2) and <code>1.47°</code> (T=3), remaining stable at <code>1.47°</code> through T=20.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE COLORCHECKER HEATMAP (Fig. 4 mapping_cc_v2) -->
+        <div class="card cc-card">
+          <div class="card-head cc-head">
+            <div>
+              <span class="section-eyebrow">Mapping Fidelity · Held-Out NUS-8 Cameras</span>
+              <h3 class="card-title">ColorChecker Patch Reconstruction: −31.8% Error on Chromatic Patches</h3>
+              <p class="card-sub">Toggle between Diagonal Relighting and CACM, or hover any of the 24 patches to inspect exact angular error (deg).</p>
+            </div>
+            <div class="cc-toggle" role="group" aria-label="ColorChecker mapping mode">
+              <button class="cc-mode-btn" data-cc-mode="diagonal">Diagonal Relighting</button>
+              <button class="cc-mode-btn active" data-cc-mode="cacm">Ours (CACM) <span class="gain-pill">−31.8%</span></button>
+            </div>
+          </div>
+
+          <div class="cc-grid-layout">
+            <div class="cc-board-wrap">
+              <div class="cc-board-label">Standard 24-Patch ColorChecker</div>
+              <div class="cc-grid" id="cc-reference-grid"></div>
+            </div>
+            <div class="cc-board-wrap">
+              <div class="cc-board-label" id="cc-heatmap-title">Angular Error Heatmap · Ours (CACM)</div>
+              <div class="cc-grid" id="cc-error-grid"></div>
+            </div>
+            <div class="cc-inspector" id="cc-inspector">
+              <div class="cc-insp-swatch" id="cc-insp-swatch"></div>
+              <div class="cc-insp-name" id="cc-insp-name">Hover any patch</div>
+              <div class="cc-insp-type" id="cc-insp-type">Chromatic patches (rows 1–3) show the largest gain</div>
+              <div class="cc-insp-stats">
+                <div class="cc-stat">
+                  <span>Diagonal</span>
+                  <strong class="mono" id="cc-insp-diag">2.92°</strong>
+                </div>
+                <div class="cc-stat">
+                  <span>Ours (CACM)</span>
+                  <strong class="mono accent" id="cc-insp-ours">1.99°</strong>
+                </div>
+                <div class="cc-stat">
+                  <span>Reduction</span>
+                  <strong class="mono gain" id="cc-insp-gain">−31.8%</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BENCHMARKS & CONVERGENCE SECTION -->
+    <section class="section" id="benchmarks">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">03 · Quantitative Evaluation</span>
+          <h2 class="section-title">Quantitative Evaluation</h2>
+          <p class="section-lead">
+            CACM achieves the lowest Mean and Worst-25% angular error across all three cross-camera benchmarks without target-camera information, while using fewer parameters and iterations than VLM-CC.
+          </p>
+        </div>
+
+        <div class="bench-layout">
+          <!-- Interactive Convergence Curve (Fig. 3 iter_v4) -->
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">Iterative Convergence (Gehler-Shi LOO)</h3>
+                <p class="card-sub">Hover across iterations T = 1…20 to compare CACM vs. VLM-CC (23× parameters).</p>
+              </div>
+              <span class="mono badge-soft" id="iter-hover-badge">T=3 · 1.47° vs 3.40°</span>
+            </div>
+            <div class="chart-wrap">
+              <svg id="iter-chart-svg" viewBox="0 0 520 300" class="chart-svg" role="img" aria-label="Convergence curve of CACM vs VLM-CC"></svg>
+            </div>
+            <div class="insight-callout">
+              CACM reaches <strong>1.47°</strong> in just <strong>3 steps</strong> and stays stable through T=20, whereas VLM-CC requires ~20 iterations and 23× more parameters (7B) to reach 1.52° (or 1.60° at matched 224×224 resolution).
+            </div>
+          </div>
+
+          <!-- Interactive Tabbed Benchmark Tables -->
+          <div class="card">
+            <div class="card-head bench-head">
+              <div>
+                <h3 class="card-title">Benchmark Comparisons</h3>
+                <p class="card-sub">Angular error in degrees (↓ lower is better). <strong class="best-legend">Bold</strong> = best, <u>underline</u> = second best.</p>
+              </div>
+            </div>
+            <div class="bench-tabs" role="tablist" aria-label="Benchmark datasets">
+              <button class="bench-tab active" data-bench="gehler">Gehler-Shi LOO</button>
+              <button class="bench-tab" data-bench="cube">Cube+ LOO</button>
+              <button class="bench-tab" data-bench="nus">NUS-8 → Gehler</button>
+              <button class="bench-tab" data-bench="threefold">Gehler 3-Fold</button>
+              <button class="bench-tab" data-bench="ablation">Ablations</button>
+            </div>
+            <div class="table-meta" id="bench-meta">Train: Cube+, NUS-8, Intel-TAU → Test: Gehler-Shi</div>
+            <div class="table-scroll">
+              <table class="bench-table" id="bench-table">
+                <thead>
+                  <tr>
+                    <th>Method</th>
+                    <th>Mean</th>
+                    <th>Med.</th>
+                    <th>Tri.</th>
+                    <th>B.25%</th>
+                    <th>W.25%</th>
+                  </tr>
+                </thead>
+                <tbody id="bench-tbody"></tbody>
+              </table>
+            </div>
+            <div class="table-footnote">
+              <sup>†</sup>VLM-CC reproduced at matched 224×224 resolution (InternVL3.5-1B). CACM requires <strong>zero</strong> test-camera images or metadata.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BIBTEX SECTION -->
+    <section class="section section-tinted section-compact" id="bibtex">
+      <div class="container bib-container">
+        <div class="bib-head">
+          <div>
+            <span class="section-eyebrow">Citation</span>
+            <h2 class="section-title" style="margin-bottom:0;">BibTeX</h2>
+          </div>
+          <button class="btn btn-secondary btn-sm" id="copy-bib-btn">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span id="copy-bib-label">Copy BibTeX</span>
+          </button>
+        </div>
+        <pre class="bib-code"><code id="bib-text">@inproceedings{li2027cacm,
+  title     = {Beyond Achromatic Pixels: Camera-Agnostic Color Constancy via Cross-Camera Color Mapping},
+  author    = {Li, Shuwei and Tan, Kun and Zhang, Xin and Qi, Xuanhao and Lin, Jianxin and Tan, Lei},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence (AAAI)},
+  year      = {2027}
+}</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>CACM</strong> · Beyond Achromatic Pixels (AAAI 2027)
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/NothingIknow/cacm" target="_blank" rel="noopener">GitHub</a>
+        <span>·</span>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
