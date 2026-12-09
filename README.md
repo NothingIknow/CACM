@@ -16,16 +16,18 @@ Learning-based color constancy models often degrade on unseen cameras because ch
 
 See [assets/overview.pdf](assets/overview.pdf) for the full framework diagram.
 
-## Main Results
+## Main Results & Pretrained Weights
 
 Angular error in degrees (lower is better), evaluated at $224 \times 224$ with $T = 3$ iterations:
 
-| Benchmark | Mean | Median | Trimean | Best-25% | Worst-25% |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| **Leave-One-Out → Gehler-Shi** (Table 1) | **1.47** | **1.14** | **1.18** | 0.40 | **3.15** |
-| **Leave-One-Out → Cube+** (Table 2) | **1.53** | 1.19 | **1.25** | 0.44 | **3.22** |
-| **NUS-8 → Gehler-Shi** (Table 3) | **2.14** | 1.89 | 1.92 | 0.68 | **4.04** |
-| **Gehler-Shi 3-Fold CV** (Table 4) | 1.38 | 0.91 | 1.01 | 0.30 | 3.26 |
+| Benchmark | Mean | Median | Trimean | Best-25% | Worst-25% | Checkpoint |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Leave-One-Out → Gehler-Shi** (Table 1) | **1.47** | **1.14** | **1.18** | 0.40 | **3.15** | [GitHub Release](https://github.com/NothingIknow/CACM/releases/download/v1.0/cacm_gehler_loo.pt) |
+| **Leave-One-Out → Cube+** (Table 2) | **1.53** | 1.19 | **1.25** | 0.44 | **3.22** | [GitHub Release](https://github.com/NothingIknow/CACM/releases/download/v1.0/cacm_cubeplus_loo.pt) |
+| **NUS-8 → Gehler-Shi** (Table 3) | **2.14** | 1.89 | 1.92 | 0.68 | **4.04** | [GitHub Release](https://github.com/NothingIknow/CACM/releases/download/v1.0/cacm_nus2gehler.pt) |
+| **Gehler-Shi 3-Fold CV** (Table 4) | 1.38 | 0.91 | 1.01 | 0.30 | 3.26 | — |
+
+The Stage 1 NUS-8 cross-camera color mapping checkpoint is also available: [`cacm_mapping_nus8.pt`](https://github.com/NothingIknow/CACM/releases/download/v1.0/cacm_mapping_nus8.pt). All release assets can be browsed at [GitHub Releases (`v1.0`)](https://github.com/NothingIknow/CACM/releases/tag/v1.0).
 
 ## Installation
 
