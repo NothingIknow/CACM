@@ -4,7 +4,7 @@ Official implementation of **Beyond Achromatic Pixels: Camera-Agnostic Color Con
 
 **Authors:** Shuwei Li*, Kun Tan*, Xin Zhang, Xuanhao Qi, Jianxin Lin, Lei Tan†
 
-**Project Page:** https://nothingiknow.github.io/cacm/
+**Project Page:** https://nothingiknow.github.io/CACM/
 
 ## Overview
 
