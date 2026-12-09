@@ -2,11 +2,16 @@
 
 Official implementation of **Beyond Achromatic Pixels: Camera-Agnostic Color Constancy via Cross-Camera Color Mapping** (AAAI 2027).
 
-**Authors:** [Shuwei Li](https://github.com/NothingIknow)*, Kun Tan*, [Xin Zhang](https://devinxzhang.github.io/), Xuanhao Qi, Jianxin Lin, [Lei Tan](https://stone96123.github.io/)†
+[Shuwei Li](https://nothingiknow.github.io)*, Kun Tan*, [Xin Zhang](https://devinxzhang.github.io/), Xuanhao Qi, Jianxin Lin, [Lei Tan](https://stone96123.github.io/)†
 
-**Project Page:** https://nothingiknow.github.io/CACM/
+[![AAAI 2027](https://img.shields.io/badge/AAAI-2027-blue)](https://github.com/NothingIknow/CACM)
+[![Project Page](https://img.shields.io/badge/Project-Page-1D4ED8)](https://nothingiknow.github.io/CACM/)
+[![Checkpoints](https://img.shields.io/badge/Checkpoints-v1.0-orange)](https://github.com/NothingIknow/CACM/releases/tag/v1.0)
+[![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
-## Overview
+---
+
+## 1. 📖 Overview
 
 Learning-based color constancy models often degrade on unseen cameras because chromatic surface responses depend jointly on surface reflectance and camera spectral sensitivities. **CACM** addresses this without requiring any target-camera images or calibration metadata at test time:
 
@@ -14,9 +19,14 @@ Learning-based color constancy models often degrade on unseen cameras because ch
 2. **Online Camera Augmentation (Stage 2):** During illuminant estimator training (DINOv3 ViT-L), each image is re-rendered online to a randomly sampled camera from a pool of 804 public Adobe Standard DNG profiles (disjoint from all evaluation cameras) with stochastic residual perturbation ($\alpha = 0.01$) and cone-sampled target illuminants.
 3. **Iterative Inference (Stage 3):** At test time, the trained estimator refines the illuminant estimate over $T = 3$ steps by progressively white-balancing the input image.
 
+<p align="center">
+  <img src="assets/cacm_teaser_iterative.gif" width="96%" alt="Iterative white-balancing visualization">
+</p>
+<p align="center"><em>Visualization of the iterative white-balancing process.</em></p>
+
 See [assets/overview.pdf](assets/overview.pdf) for the full framework diagram.
 
-## Main Results & Pretrained Weights
+## 2. 🎯 Main Results & Pretrained Weights
 
 Angular error in degrees (lower is better), evaluated at $224 \times 224$ with $T = 3$ iterations:
 
@@ -27,9 +37,9 @@ Angular error in degrees (lower is better), evaluated at $224 \times 224$ with $
 | **NUS-8 → Gehler-Shi** (Table 3) | **2.14** | 1.89 | 1.92 | 0.68 | **4.04** | [GitHub Release](https://github.com/NothingIknow/CACM/releases/download/v1.0/cacm_nus2gehler.pt) |
 | **Gehler-Shi 3-Fold CV** (Table 4) | 1.38 | 0.91 | 1.01 | 0.30 | 3.26 | — |
 
-The Stage 1 NUS-8 cross-camera color mapping checkpoint is also available: [`cacm_mapping_nus8.pt`](https://github.com/NothingIknow/CACM/releases/download/v1.0/cacm_mapping_nus8.pt). All release assets can be browsed at [GitHub Releases (`v1.0`)](https://github.com/NothingIknow/CACM/releases/tag/v1.0).
+> The Stage 1 NUS-8 cross-camera color mapping checkpoint is also available: [`cacm_mapping_nus8.pt`](https://github.com/NothingIknow/CACM/releases/download/v1.0/cacm_mapping_nus8.pt). All release assets can be browsed at [GitHub Releases (`v1.0`)](https://github.com/NothingIknow/CACM/releases/tag/v1.0).
 
-## Installation
+## 3. ⚙️ Installation
 
 ```bash
 conda create -n cacm python=3.10 -y
@@ -37,7 +47,7 @@ conda activate cacm
 pip install -r requirements.txt
 ```
 
-## Dataset Preparation
+## 4. 📊 Dataset Preparation
 
 Organize the public RAW color constancy benchmarks as follows:
 
@@ -62,9 +72,9 @@ datasets/
 
 Camera DNG calibration matrices (`data/camera_matrices.json`, containing the 13 dataset cameras and 804 disjoint Adobe Standard DNG profiles) and paired ColorChecker observations (`data/colorchecker/{nus8,gehler}_patches.npz`) are included directly in this repository.
 
-## Training
+## 5. 🚀 Training
 
-### Stage 1: Cross-Camera Color Mapping MLP
+### 5.1 Stage 1: Cross-Camera Color Mapping MLP
 
 Train the color mapping network on NUS-8 ColorChecker observations (used for all cross-dataset benchmarks):
 
@@ -85,7 +95,7 @@ python train_mapping.py \
   --output_dir outputs/mapping_gehler_fold0
 ```
 
-### Stage 2: Illuminant Estimator
+### 5.2 Stage 2: Illuminant Estimator
 
 Run any benchmark via the provided scripts (set `DATA_ROOT` to your datasets directory):
 
@@ -129,9 +139,9 @@ python train_estimator.py \
   --output_dir outputs/gehler_loo
 ```
 
-## Evaluation & Inference
+## 6. 🧪 Evaluation & Inference
 
-### Benchmark Evaluation
+### 6.1 Benchmark Evaluation
 
 ```bash
 python evaluate.py \
@@ -141,7 +151,7 @@ python evaluate.py \
   --iterations 3
 ```
 
-### Single-Image Inference
+### 6.2 Single-Image Inference
 
 ```bash
 python infer.py \
@@ -153,7 +163,7 @@ python infer.py \
   --save_wb output_wb.png
 ```
 
-## Citation
+## 7. 📚 Citation
 
 ```bibtex
 @inproceedings{li2027cacm,
@@ -164,6 +174,6 @@ python infer.py \
 }
 ```
 
-## License
+## 8. 📄 License
 
 This codebase is released under the [MIT License](LICENSE). Pretrained backbone weights (DINOv3) are subject to their original release license.
