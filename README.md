@@ -5,6 +5,7 @@ Official implementation of **Beyond Achromatic Pixels: Camera-Agnostic Color Con
 [Shuwei Li](https://nothingiknow.github.io)*, Kun Tan*, [Xin Zhang](https://devinxzhang.github.io/), Xuanhao Qi, Jianxin Lin, [Lei Tan](https://stone96123.github.io/)†
 
 [![AAAI 2027](https://img.shields.io/badge/AAAI-2027-blue)](https://github.com/NothingIknow/CACM)
+[![arXiv](https://img.shields.io/badge/arXiv-2612.14336-b31b1b)](https://arxiv.org/pdf/2612.14336)
 [![Project Page](https://img.shields.io/badge/Project-Page-1D4ED8)](https://nothingiknow.github.io/CACM/)
 [![Checkpoints](https://img.shields.io/badge/Checkpoints-v1.0-orange)](https://github.com/NothingIknow/CACM/releases/tag/v1.0)
 [![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
