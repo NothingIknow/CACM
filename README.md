@@ -2,7 +2,7 @@
 
 Official implementation of **Beyond Achromatic Pixels: Camera-Agnostic Color Constancy via Cross-Camera Color Mapping** (AAAI 2027).
 
-[Shuwei Li](https://nothingiknow.github.io)*, Kun Tan*, [Xin Zhang](https://devinxzhang.github.io/), Xuanhao Qi, Jianxin Lin, [Lei Tan](https://stone96123.github.io/)†
+[Shuwei Li](https://nothingiknow.github.io)*, [Kun Tan](https://github.com/kuntank)*, [Xin Zhang](https://devinxzhang.github.io/), Xuanhao Qi, Jianxin Lin, [Lei Tan](https://stone96123.github.io/)†
 
 [![AAAI 2027](https://img.shields.io/badge/AAAI-2027-blue)](https://github.com/NothingIknow/CACM)
 [![arXiv](https://img.shields.io/badge/arXiv-2612.14336-b31b1b)](https://arxiv.org/pdf/2612.14336)
