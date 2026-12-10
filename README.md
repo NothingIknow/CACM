@@ -19,10 +19,13 @@ Learning-based color constancy models often degrade on unseen cameras because ch
 2. **Online Camera Augmentation (Stage 2):** During illuminant estimator training (DINOv3 ViT-L), each image is re-rendered online to a randomly sampled camera from a pool of 804 public Adobe Standard DNG profiles (disjoint from all evaluation cameras) with stochastic residual perturbation ($\alpha = 0.01$) and cone-sampled target illuminants.
 3. **Iterative Inference (Stage 3):** At test time, the trained estimator refines the illuminant estimate over $T = 3$ steps by progressively white-balancing the input image.
 
+### Why Cross-Camera Models Struggle Beyond Achromatic Pixels
+
+In log-chromaticity space, observed pixel color decomposes as $\mathbf{y} = \boldsymbol{\theta} + \mathbf{m}(S, R_c) + \boldsymbol{\varepsilon}$. Achromatic surfaces satisfy $\mathbf{m} = \mathbf{0}$ regardless of the camera, whereas chromatic surfaces shift by $\Delta\mathbf{m} = \mathbf{m}(S, R_{c'}) - \mathbf{m}(S, R_c)$ with sensor spectral sensitivities $R_c$. Without cross-camera color mapping, mean angular error on Gehler-Shi rises from `1.12°` (High) to `2.25°` (Low) as neutral surfaces become scarcer; CACM yields larger reductions precisely where achromatic cues are scarce (`−0.20° / −9.1%` in the Low tertile).
+
 <p align="center">
-  <img src="assets/cacm_teaser_iterative.gif" width="96%" alt="Iterative white-balancing visualization">
+  <img src="assets/beyond_achromatic.png" width="100%" alt="Why cross-camera models struggle beyond achromatic pixels">
 </p>
-<p align="center"><em>Visualization of the iterative white-balancing process.</em></p>
 
 See [assets/overview.pdf](assets/overview.pdf) for the full framework diagram.
 
